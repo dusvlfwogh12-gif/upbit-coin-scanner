@@ -1,0 +1,29 @@
+name: Upbit Coin Scanner
+
+on:
+  schedule:
+    - cron: '0 9,13,19,22 * * *'
+      timezone: Asia/Tokyo
+
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: |
+          pip install requests pandas
+
+      - name: Run scanner
+        run: |
+          python scanner.py
